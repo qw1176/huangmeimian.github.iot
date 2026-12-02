@@ -1,0 +1,534 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>致我最爱的朱雨轩老婆 · 16岁生日快乐</title>
+    <!-- 引入 Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- 引入高级衬线与手写体字体 -->
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;800&family=Great+Vibes&family=Noto+Serif+SC:wght@400;600;900&display=swap" rel="stylesheet">
+    <!-- 引入 Tone.js 用于生成浪漫背景音乐盒旋律 (无需外部音频链接) -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/tone/14.8.49/Tone.js"></script>
+    <style>
+        /* 自定义字体与高级质感样式 */
+        body {
+            margin: 0;
+            padding: 0;
+            overflow: hidden;
+            background: radial-gradient(circle at center, #2a0818 0%, #120309 60%, #050103 100%);
+            font-family: 'Noto Serif SC', serif;
+            user-select: none;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        .font-cinzel {
+            font-family: 'Cinzel', serif;
+        }
+
+        .font-script {
+            font-family: 'Great Vibes', cursive;
+        }
+
+        /* 鎏金渐变文字特效 */
+        .gold-gradient-text {
+            background: linear-gradient(
+                135deg,
+                #fff3c4 0%,
+                #f3c669 25%,
+                #ffdf8e 50%,
+                #d49b35 75%,
+                #fff3c4 100%
+            );
+            background-size: 200% auto;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: shine 4s linear infinite;
+            filter: drop-shadow(0 4px 15px rgba(243, 198, 105, 0.35));
+        }
+
+        /* 玫瑰粉金渐变文字 */
+        .rose-gold-text {
+            background: linear-gradient(120deg, #ffd1dc 0%, #ff8da1 50%, #ffe4e8 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            filter: drop-shadow(0 2px 10px rgba(255, 105, 135, 0.4));
+        }
+
+        @keyframes shine {
+            to {
+                background-position: 200% center;
+            }
+        }
+
+        /* 玻璃拟态高级卡片 */
+        .luxury-glass {
+            background: rgba(28, 7, 16, 0.45);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border: 1px solid rgba(255, 192, 203, 0.22);
+            box-shadow: 
+                0 25px 50px -12px rgba(0, 0, 0, 0.7),
+                inset 0 0 30px rgba(255, 105, 135, 0.12);
+        }
+
+        /* 悬浮呼吸动画 */
+        @keyframes floatSlow {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-10px) rotate(1.5deg); }
+        }
+
+        .animate-float {
+            animation: floatSlow 6s ease-in-out infinite;
+        }
+
+        /* 玫瑰花瓣微光呼吸 */
+        @keyframes roseGlow {
+            0%, 100% { filter: drop-shadow(0 0 12px rgba(225, 29, 72, 0.6)); transform: scale(1); }
+            50% { filter: drop-shadow(0 0 24px rgba(244, 63, 94, 0.9)); transform: scale(1.05); }
+        }
+
+        .rose-glow {
+            animation: roseGlow 4s ease-in-out infinite;
+        }
+
+        /* 画布层叠 */
+        #bg-canvas, #fx-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+        }
+        #bg-canvas { z-index: 1; }
+        #fx-canvas { z-index: 20; }
+    </style>
+</head>
+<body class="relative w-screen h-screen flex items-center justify-center text-white">
+
+    <!-- 背景动态爱心与飘落花瓣画布 -->
+    <canvas id="bg-canvas"></canvas>
+    <!-- 前景交互点击烟花爱心画布 -->
+    <canvas id="fx-canvas"></canvas>
+
+    <!-- 顶部氛围光晕 -->
+    <div class="fixed top-[-15%] left-1/2 -translate-x-1/2 w-[80vw] h-[40vh] bg-rose-600/20 blur-[120px] rounded-full pointer-events-none z-0"></div>
+    <div class="fixed bottom-[-15%] left-1/2 -translate-x-1/2 w-[90vw] h-[35vh] bg-amber-500/15 blur-[120px] rounded-full pointer-events-none z-0"></div>
+
+    <!-- 音乐控制按钮 (右上角) -->
+    <button id="music-toggle" aria-label="播放浪漫音乐" class="fixed top-5 right-5 z-30 luxury-glass px-4 py-2.5 rounded-full flex items-center gap-2 text-xs sm:text-sm text-rose-200 hover:text-white hover:border-rose-400/50 transition-all duration-300 cursor-pointer shadow-lg">
+        <span id="music-icon" class="text-base">🎵</span>
+        <span id="music-text">开启浪漫旋律</span>
+    </button>
+
+    <!-- 主体高级祝福卡片 -->
+    <main class="relative z-10 w-[92%] max-w-xl mx-auto px-4">
+        <div class="luxury-glass rounded-3xl p-7 sm:p-11 text-center relative overflow-hidden animate-float">
+            
+            <!-- 卡片四角鎏金装饰线 -->
+            <div class="absolute top-3 left-3 w-8 h-8 border-t-2 border-l-2 border-amber-300/40 rounded-tl-xl"></div>
+            <div class="absolute top-3 right-3 w-8 h-8 border-t-2 border-r-2 border-amber-300/40 rounded-tr-xl"></div>
+            <div class="absolute bottom-3 left-3 w-8 h-8 border-b-2 border-l-2 border-amber-300/40 rounded-bl-xl"></div>
+            <div class="absolute bottom-3 right-3 w-8 h-8 border-b-2 border-r-2 border-amber-300/40 rounded-br-xl"></div>
+
+            <!-- 顶部精致 SVG 红玫瑰徽章 -->
+            <div class="flex justify-center items-center gap-4 mb-4">
+                <span class="h-[1px] w-12 sm:w-20 bg-gradient-to-r from-transparent to-rose-300/60"></span>
+                <div class="rose-glow">
+                    <!-- 定制高颜值矢量玫瑰 SVG -->
+                    <svg class="w-12 h-12 sm:w-14 sm:h-14" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <defs>
+                            <radialGradient id="roseGrad1" cx="50%" cy="40%" r="60%">
+                                <stop offset="0%" stop-color="#ff4d6d"/>
+                                <stop offset="60%" stop-color="#c9184a"/>
+                                <stop offset="100%" stop-color="#590d22"/>
+                            </radialGradient>
+                            <radialGradient id="roseGrad2" cx="40%" cy="30%" r="70%">
+                                <stop offset="0%" stop-color="#ff8fa3"/>
+                                <stop offset="50%" stop-color="#e01e37"/>
+                                <stop offset="100%" stop-color="#800f2f"/>
+                            </radialGradient>
+                            <linearGradient id="leafGrad" x1="0" y1="0" x2="1" y2="1">
+                                <stop offset="0%" stop-color="#2d6a4f"/>
+                                <stop offset="100%" stop-color="#1b4332"/>
+                            </linearGradient>
+                        </defs>
+                        <!-- 绿叶 -->
+                        <path d="M50 72 C30 78, 18 65, 22 52 C35 55, 45 62, 50 72 Z" fill="url(#leafGrad)"/>
+                        <path d="M50 72 C70 78, 82 65, 78 52 C65 55, 55 62, 50 72 Z" fill="url(#leafGrad)"/>
+                        <!-- 花茎 -->
+                        <path d="M50 68 L50 92" stroke="#2d6a4f" stroke-width="3.5" stroke-linecap="round"/>
+                        <!-- 外层花瓣 -->
+                        <path d="M50 20 C25 20, 18 45, 32 62 C42 72, 58 72, 68 62 C82 45, 75 20, 50 20 Z" fill="url(#roseGrad1)"/>
+                        <!-- 中层花瓣 -->
+                        <path d="M50 25 C32 25, 28 45, 38 56 C45 63, 55 63, 62 56 C72 45, 68 25, 50 25 Z" fill="url(#roseGrad2)"/>
+                        <!-- 花蕊螺旋 -->
+                        <path d="M50 32 C41 32, 38 42, 44 48 C49 52, 56 49, 56 43 C56 38, 50 36, 47 39 C45 41, 47 45, 50 44" stroke="#ffd1dc" stroke-width="2.2" stroke-linecap="round" fill="none"/>
+                    </svg>
+                </div>
+                <span class="h-[1px] w-12 sm:w-20 bg-gradient-to-l from-transparent to-rose-300/60"></span>
+            </div>
+
+            <!-- 英文奢华副标题 -->
+            <p class="font-script text-2xl sm:text-3xl text-rose-200/90 tracking-wider mb-1">
+                Sweet Sixteen · My Only Love
+            </p>
+
+            <!-- 专属爱称主标题 -->
+            <h1 class="text-3xl sm:text-5xl font-black tracking-widest rose-gold-text mt-2 mb-4">
+                朱雨轩老婆
+            </h1>
+
+            <!-- 高端鎏金 16岁生日快乐✧ 模块 -->
+            <div class="my-5 py-4 px-3 rounded-2xl bg-gradient-to-r from-transparent via-rose-950/50 to-transparent border-y border-amber-200/20">
+                <div class="flex items-center justify-center gap-2 sm:gap-3">
+                    <span class="font-cinzel text-4xl sm:text-6xl font-extrabold gold-gradient-text">16</span>
+                    <div class="text-left">
+                        <span class="block text-xs sm:text-sm tracking-[0.3em] text-amber-200/80 uppercase">Sweet Age</span>
+                        <span class="text-2xl sm:text-4xl font-bold gold-gradient-text tracking-wider">
+                            岁生日快乐 <span class="inline-block animate-pulse text-amber-200">✧</span>
+                        </span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 美化后的深情文案 -->
+            <div class="space-y-2.5 text-sm sm:text-base text-rose-100/90 leading-relaxed font-normal tracking-wide px-2">
+                <p>十六岁花季如期而至，星河长明，玫瑰永盛。</p>
+                <p>愿你眼角带笑，岁岁无忧，永远被爱意与温柔紧紧包围。</p>
+                <p class="text-amber-200/90 font-semibold pt-1">往后余生，每一个生日我都陪在你身旁 🌹</p>
+            </div>
+
+            <!-- 底部玫瑰与爱心点缀 + 互动提示 -->
+            <div class="mt-7 pt-4 border-t border-rose-200/10 flex flex-col items-center gap-3">
+                <button id="burst-btn" class="px-6 py-2.5 rounded-full bg-gradient-to-r from-rose-600 via-pink-600 to-rose-500 text-white text-xs sm:text-sm font-semibold tracking-widest shadow-[0_0_20px_rgba(225,29,72,0.5)] hover:shadow-[0_0_30px_rgba(244,63,94,0.85)] active:scale-95 transition-all duration-300 cursor-pointer">
+                    ✨ 点击释放满屏爱意与玫瑰 ✨
+                </button>
+                <span class="text-[11px] text-rose-300/60 tracking-widest">轻触屏幕任意位置，绽放专属浪漫</span>
+            </div>
+        </div>
+    </main>
+
+    <!-- 角落装饰玫瑰 SVG (左下 & 右下) -->
+    <div class="fixed bottom-3 left-3 z-10 opacity-80 pointer-events-none hidden sm:block">
+        <svg class="w-24 h-24 -rotate-12" viewBox="0 0 100 100" fill="none">
+            <circle cx="50" cy="50" r="35" fill="#e11d48" fill-opacity="0.25" filter="blur(8px)"/>
+            <path d="M50 22 C28 22, 20 45, 34 60 C44 70, 56 70, 66 60 C80 45, 72 22, 50 22 Z" fill="#be123c"/>
+            <path d="M50 28 C35 28, 31 45, 40 54 C46 60, 54 60, 60 54 C69 45, 65 28, 50 28 Z" fill="#f43f5e"/>
+            <path d="M50 35 C43 35, 40 43, 45 48 C49 51, 55 49, 55 44 C55 40, 50 38, 48 41" stroke="#ffe4e6" stroke-width="2" stroke-linecap="round"/>
+        </svg>
+    </div>
+    <div class="fixed bottom-3 right-3 z-10 opacity-80 pointer-events-none hidden sm:block">
+        <svg class="w-24 h-24 rotate-12" viewBox="0 0 100 100" fill="none">
+            <circle cx="50" cy="50" r="35" fill="#e11d48" fill-opacity="0.25" filter="blur(8px)"/>
+            <path d="M50 22 C28 22, 20 45, 34 60 C44 70, 56 70, 66 60 C80 45, 72 22, 50 22 Z" fill="#be123c"/>
+            <path d="M50 28 C35 28, 31 45, 40 54 C46 60, 54 60, 60 54 C69 45, 65 28, 50 28 Z" fill="#f43f5e"/>
+            <path d="M50 35 C43 35, 40 43, 45 48 C49 51, 55 49, 55 44 C55 40, 50 38, 48 41" stroke="#ffe4e6" stroke-width="2" stroke-linecap="round"/>
+        </svg>
+    </div>
+
+    <script>
+        /**
+         * 1. Canvas 初始化与响应式尺寸适配
+         */
+        const bgCanvas = document.getElementById('bg-canvas');
+        const bgCtx = bgCanvas.getContext('2d');
+        const fxCanvas = document.getElementById('fx-canvas');
+        const fxCtx = fxCanvas.getContext('2d');
+
+        let width, height;
+
+        function resizeCanvases() {
+            width = window.innerWidth;
+            height = window.innerHeight;
+            bgCanvas.width = width;
+            bgCanvas.height = height;
+            fxCanvas.width = width;
+            fxCanvas.height = height;
+        }
+        window.addEventListener('resize', resizeCanvases);
+        resizeCanvases();
+
+        /**
+         * 2. 绘制工具函数：绘制精致爱心与浪漫玫瑰花瓣
+         */
+        function drawHeart(ctx, x, y, size, color, alpha, rotation = 0) {
+            ctx.save();
+            ctx.translate(x, y);
+            ctx.rotate(rotation);
+            ctx.globalAlpha = alpha;
+            ctx.fillStyle = color;
+            ctx.shadowColor = color;
+            ctx.shadowBlur = size * 0.6;
+
+            ctx.beginPath();
+            const topCurveHeight = size * 0.3;
+            ctx.moveTo(0, topCurveHeight);
+            // 左半边爱心
+            ctx.bezierCurveTo(
+                0, 0,
+                -size / 2, 0,
+                -size / 2, topCurveHeight
+            );
+            ctx.bezierCurveTo(
+                -size / 2, (size + topCurveHeight) / 2,
+                0, (size + topCurveHeight) / 1.4,
+                0, size
+            );
+            // 右半边爱心
+            ctx.bezierCurveTo(
+                0, (size + topCurveHeight) / 1.4,
+                size / 2, (size + topCurveHeight) / 2,
+                size / 2, topCurveHeight
+            );
+            ctx.bezierCurveTo(
+                size / 2, 0,
+                0, 0,
+                0, topCurveHeight
+            );
+            ctx.closePath();
+            ctx.fill();
+            ctx.restore();
+        }
+
+        function drawRosePetal(ctx, x, y, size, color, alpha, rotation, flip) {
+            ctx.save();
+            ctx.translate(x, y);
+            ctx.rotate(rotation);
+            ctx.scale(1, Math.cos(flip)); // 模拟3D花瓣翻滚
+            ctx.globalAlpha = alpha;
+
+            const grad = ctx.createRadialGradient(0, -size * 0.2, size * 0.1, 0, 0, size);
+            grad.addColorStop(0, '#ff758f');
+            grad.addColorStop(0.6, color);
+            grad.addColorStop(1, '#590d22');
+
+            ctx.fillStyle = grad;
+            ctx.beginPath();
+            ctx.moveTo(0, -size * 0.6);
+            ctx.bezierCurveTo(size * 0.8, -size * 0.5, size * 0.7, size * 0.5, 0, size * 0.7);
+            ctx.bezierCurveTo(-size * 0.7, size * 0.5, -size * 0.8, -size * 0.5, 0, -size * 0.6);
+            ctx.closePath();
+            ctx.fill();
+            ctx.restore();
+        }
+
+        /**
+         * 3. 背景粒子系统：心形星环 + 飘浮爱心 + 飘落玫瑰花瓣
+         */
+        const heartColors = ['#ff4d6d', '#ff758f', '#ffb3c1', '#e01e37', '#f72585', '#ffd166'];
+        const bgParticles = [];
+        const ringHearts = [];
+
+        // 生成环绕卡片的浪漫大心形轨迹点
+        const ringCount = 36;
+        for (let i = 0; i < ringCount; i++) {
+            const t = (Math.PI * 2 * i) / ringCount;
+            ringHearts.push({
+                angle: t,
+                size: 10 + (i % 3) * 4,
+                color: heartColors[i % heartColors.length],
+                offset: Math.random() * Math.PI * 2
+            });
+        }
+
+        // 生成飘浮爱心与玫瑰花瓣
+        const totalBgItems = Math.min(75, Math.floor((width * height) / 14000));
+        for (let i = 0; i < totalBgItems; i++) {
+            const isPetal = i % 3 === 0; // 三分之一为玫瑰花瓣，三分之二为浪漫爱心
+            bgParticles.push({
+                type: isPetal ? 'petal' : 'heart',
+                x: Math.random() * width,
+                y: Math.random() * height,
+                size: isPetal ? (10 + Math.random() * 10) : (8 + Math.random() * 16),
+                speedY: isPetal ? (0.6 + Math.random() * 1.1) : (-0.4 - Math.random() * 0.9),
+                speedX: (Math.random() - 0.5) * 0.8,
+                color: heartColors[Math.floor(Math.random() * heartColors.length)],
+                alpha: 0.35 + Math.random() * 0.55,
+                rotation: Math.random() * Math.PI * 2,
+                rotSpeed: (Math.random() - 0.5) * 0.03,
+                flip: Math.random() * Math.PI
+            });
+        }
+
+        /**
+         * 4. 前景交互粒子系统：点击屏幕绽放爱心与玫瑰烟花
+         */
+        let burstParticles = [];
+
+        function createBurst(x, y, count = 26) {
+            for (let i = 0; i < count; i++) {
+                const angle = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.3;
+                const speed = 2 + Math.random() * 5.5;
+                const isRose = Math.random() < 0.3;
+                burstParticles.push({
+                    x: x,
+                    y: y,
+                    vx: Math.cos(angle) * speed,
+                    vy: Math.sin(angle) * speed - 1.5,
+                    size: 10 + Math.random() * 12,
+                    color: heartColors[Math.floor(Math.random() * heartColors.length)],
+                    alpha: 1,
+                    decay: 0.014 + Math.random() * 0.01,
+                    rotation: Math.random() * Math.PI * 2,
+                    isRose: isRose
+                });
+            }
+        }
+
+        // 监听全屏点击与触摸
+        window.addEventListener('pointerdown', (e) => {
+            if (e.target.closest('button')) return;
+            createBurst(e.clientX, e.clientY, 22);
+        });
+
+        // 按钮触发超级浪漫爱心雨爆发
+        document.getElementById('burst-btn').addEventListener('click', () => {
+            for (let i = 0; i < 5; i++) {
+                setTimeout(() => {
+                    const rx = width * (0.2 + Math.random() * 0.6);
+                    const ry = height * (0.2 + Math.random() * 0.5);
+                    createBurst(rx, ry, 32);
+                }, i * 180);
+            }
+        });
+
+        /**
+         * 5. 主动画循环
+         */
+        let time = 0;
+        function animate() {
+            time += 0.02;
+            bgCtx.clearRect(0, 0, width, height);
+            fxCtx.clearRect(0, 0, width, height);
+
+            // 绘制背景脉动心形光环
+            const centerX = width / 2;
+            const centerY = height / 2;
+            const scaleBase = Math.min(width, height) * 0.024 * (1 + Math.sin(time * 1.5) * 0.04);
+
+            ringHearts.forEach((h) => {
+                const t = h.angle + time * 0.15;
+                // 经典心形参数方程
+                const hx = 16 * Math.pow(Math.sin(t), 3);
+                const hy = -(13 * Math.cos(t) - 5 * Math.cos(2 * t) - 2 * Math.cos(3 * t) - Math.cos(4 * t));
+                const px = centerX + hx * scaleBase;
+                const py = centerY + hy * scaleBase;
+                const pulseAlpha = 0.25 + 0.25 * Math.sin(time * 2 + h.offset);
+
+                drawHeart(bgCtx, px, py, h.size, h.color, pulseAlpha, Math.sin(time + h.offset) * 0.2);
+            });
+
+            // 绘制飘浮爱心与飘落玫瑰花瓣
+            bgParticles.forEach((p) => {
+                p.x += p.speedX + Math.sin(time + p.y * 0.01) * 0.3;
+                p.y += p.speedY;
+                p.rotation += p.rotSpeed;
+                p.flip += 0.04;
+
+                // 边界循环
+                if (p.type === 'heart' && p.y < -30) {
+                    p.y = height + 20;
+                    p.x = Math.random() * width;
+                } else if (p.type === 'petal' && p.y > height + 30) {
+                    p.y = -20;
+                    p.x = Math.random() * width;
+                }
+
+                if (p.type === 'heart') {
+                    drawHeart(bgCtx, p.x, p.y, p.size, p.color, p.alpha, Math.sin(p.rotation) * 0.25);
+                } else {
+                    drawRosePetal(bgCtx, p.x, p.y, p.size, '#e11d48', p.alpha, p.rotation, p.flip);
+                }
+            });
+
+            // 绘制交互烟花粒子
+            for (let i = burstParticles.length - 1; i >= 0; i--) {
+                const bp = burstParticles[i];
+                bp.x += bp.vx;
+                bp.y += bp.vy;
+                bp.vy += 0.08; // 微弱重力
+                bp.alpha -= bp.decay;
+                bp.rotation += 0.05;
+
+                if (bp.alpha <= 0) {
+                    burstParticles.splice(i, 1);
+                    continue;
+                }
+
+                if (bp.isRose) {
+                    drawRosePetal(fxCtx, bp.x, bp.y, bp.size * 1.1, '#f43f5e', bp.alpha, bp.rotation, bp.rotation);
+                } else {
+                    drawHeart(fxCtx, bp.x, bp.y, bp.size, bp.color, bp.alpha, bp.rotation * 0.3);
+                }
+            }
+
+            requestAnimationFrame(animate);
+        }
+
+        window.onload = function () {
+            animate();
+            // 页面加载后自动在中心绽放一次欢迎烟花
+            setTimeout(() => createBurst(width / 2, height * 0.35, 30), 500);
+        };
+
+        /**
+         * 6. Tone.js 浪漫八音盒《祝你生日快乐》旋律合成器
+         */
+        let isPlaying = false;
+        let melodyLoop = null;
+        const musicBtn = document.getElementById('music-toggle');
+        const musicText = document.getElementById('music-text');
+        const musicIcon = document.getElementById('music-icon');
+
+        musicBtn.addEventListener('click', async () => {
+            if (!isPlaying) {
+                await Tone.start();
+                const synth = new Tone.PolySynth(Tone.Synth, {
+                    oscillator: { type: 'sine' },
+                    envelope: { attack: 0.05, decay: 0.4, sustain: 0.2, release: 1.5 }
+                }).toDestination();
+                synth.volume.value = -8;
+
+                // 温柔八音盒版生日快乐旋律
+                const notes = [
+                    { time: '0:0:0', note: 'C4', dur: '8n' }, { time: '0:0:2', note: 'C4', dur: '8n' },
+                    { time: '0:1:0', note: 'D4', dur: '4n' }, { time: '0:2:0', note: 'C4', dur: '4n' },
+                    { time: '0:3:0', note: 'F4', dur: '4n' }, { time: '1:0:0', note: 'E4', dur: '2n' },
+
+                    { time: '1:2:0', note: 'C4', dur: '8n' }, { time: '1:2:2', note: 'C4', dur: '8n' },
+                    { time: '1:3:0', note: 'D4', dur: '4n' }, { time: '2:0:0', note: 'C4', dur: '4n' },
+                    { time: '2:1:0', note: 'G4', dur: '4n' }, { time: '2:2:0', note: 'F4', dur: '2n' },
+
+                    { time: '3:0:0', note: 'C4', dur: '8n' }, { time: '3:0:2', note: 'C4', dur: '8n' },
+                    { time: '3:1:0', note: 'C5', dur: '4n' }, { time: '3:2:0', note: 'A4', dur: '4n' },
+                    { time: '3:3:0', note: 'F4', dur: '4n' }, { time: '4:0:0', note: 'E4', dur: '4n' },
+                    { time: '4:1:0', note: 'D4', dur: '2n' },
+
+                    { time: '4:3:0', note: 'Bb4', dur: '8n' }, { time: '4:3:2', note: 'Bb4', dur: '8n' },
+                    { time: '5:0:0', note: 'A4', dur: '4n' }, { time: '5:1:0', note: 'F4', dur: '4n' },
+                    { time: '5:2:0', note: 'G4', dur: '4n' }, { time: '5:3:0', note: 'F4', dur: '2n' }
+                ];
+
+                Tone.Transport.bpm.value = 92;
+                melodyLoop = new Tone.Part((time, val) => {
+                    synth.triggerAttackRelease(val.note, val.dur, time);
+                }, notes).start(0);
+                melodyLoop.loop = true;
+                melodyLoop.loopEnd = '6:2:0';
+
+                Tone.Transport.start();
+                isPlaying = true;
+                musicText.textContent = '旋律播放中';
+                musicIcon.textContent = '🎶';
+            } else {
+                Tone.Transport.stop();
+                isPlaying = false;
+                musicText.textContent = '开启浪漫旋律';
+                musicIcon.textContent = '🎵';
+            }
+        });
+    </script>
+</body>
+</html>
